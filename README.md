@@ -222,7 +222,7 @@ Background knowledge and lists of other sources. These are not feeds of indicato
 
 ### Commercial Threat Intelligence
 
-Paid services with analyst research, support and wider coverage. These are three well-known examples, not a ranking or a full list. Neither Anshu Gupta nor SVCI (Silicon Valley CISO Investments) holds a private investment or advisory role in any vendor listed on this page.
+Paid services with analyst research, support and wider coverage. These are three well-known examples, not a ranking or a full list. As of December 2026, Anshu Gupta holds no private investment or advisory role in any vendor listed here.
 
 | Feed | What it provides | Use it to | Access and formats | Business use | Cost and terms |
 |---|---|---|---|---|---|
