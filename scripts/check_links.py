@@ -51,13 +51,13 @@ def repo_problem(url):
 
 def main(out):
     data = json.load(open("data.json", encoding="utf-8"))
-    jobs = [(f["name"], u) for g in data["groups"] for f in g["feeds"] for u in (f["url"], f.get("src")) if u]
+    jobs = [(f["name"], u, u == f["url"]) for g in data["groups"] for f in g["feeds"] for u in (f["url"], f.get("src")) if u]
     with ThreadPoolExecutor(8) as pool:
         links = list(pool.map(lambda j: check(j[1]), jobs))
-        repos = list(pool.map(lambda j: repo_problem(j[1]), jobs))
-    lines = [f"- **{n}**: {u} ({r})" for (n, u), r in zip(jobs, links) if r.startswith("gone")]
-    lines += sorted({f"- **{n}**: {u} ({p})" for (n, u), p in zip(jobs, repos) if p})
-    unclear = [(n, u, r) for (n, u), r in zip(jobs, links) if r.startswith("unclear")]
+        repos = list(pool.map(lambda j: repo_problem(j[1]) if j[2] else None, jobs))  # a license file is not meant to change
+    lines = [f"- **{n}**: {u} ({r})" for (n, u, _), r in zip(jobs, links) if r.startswith("gone")]
+    lines += sorted({f"- **{n}**: {u} ({p})" for (n, u, _), p in zip(jobs, repos) if p})
+    unclear = [(n, u, r) for (n, u, _), r in zip(jobs, links) if r.startswith("unclear")]
     print(f"{len(jobs)} links, {len(lines)} problems, {len(unclear)} could not be checked")
     for n, u, r in unclear:
         print(" ", n, u, r)
