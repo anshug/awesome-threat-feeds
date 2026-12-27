@@ -1,0 +1,602 @@
+{
+ "checked": "2026-12-27",
+ "groups": [
+  {
+   "name": "Malware and Command and Control",
+   "about": "Malware URLs, files, certificates and command and control (C2) servers.",
+   "feeds": [
+    {
+     "name": "URLhaus (abuse.ch)",
+     "url": "https://urlhaus.abuse.ch/",
+     "provides": "Web addresses that distribute malware.",
+     "use": "Block, detect",
+     "access": "Free Auth-Key. CSV, JSON, MISP, RPZ, Snort and Suricata. Refreshed every 5 minutes.",
+     "terms": "Free for not-for-profit use. Business use may need a paid plan."
+    },
+    {
+     "name": "ThreatFox (abuse.ch)",
+     "url": "https://threatfox.abuse.ch/",
+     "provides": "IP addresses, domains, URLs and hashes tied to malware. Indicators expire after 6 months.",
+     "use": "Detect, investigate",
+     "access": "Free Auth-Key. JSON, CSV, MISP, RPZ and Suricata.",
+     "terms": "Free for not-for-profit use. Business use may need a paid plan."
+    },
+    {
+     "name": "MalwareBazaar (abuse.ch)",
+     "url": "https://bazaar.abuse.ch/",
+     "provides": "Malware samples and file hashes shared by the community.",
+     "use": "Detect, investigate",
+     "access": "Free Auth-Key. CSV, text, MISP and API. Recent additions refresh every 5 minutes.",
+     "terms": "Free for not-for-profit use. Business use may need a paid plan."
+    },
+    {
+     "name": "YARAify (abuse.ch)",
+     "url": "https://yaraify.abuse.ch/",
+     "provides": "Scans files against a large set of YARA rules, and hosts community rules.",
+     "use": "Investigate",
+     "access": "Website and API.",
+     "terms": "Free for not-for-profit use. Business use may need a paid plan."
+    },
+    {
+     "name": "SSL Blacklist (abuse.ch)",
+     "url": "https://sslbl.abuse.ch/",
+     "provides": "Certificate and JA3 fingerprints linked to malware. Its botnet IP list was retired in January 2025.",
+     "use": "Detect",
+     "access": "CSV and Suricata.",
+     "terms": "Free for not-for-profit use. Business use may need a paid plan."
+    },
+    {
+     "name": "Feodo Tracker (abuse.ch)",
+     "url": "https://feodotracker.abuse.ch/",
+     "provides": "Botnet C2 servers for Emotet, QakBot and related malware. Currently empty after law enforcement takedowns.",
+     "use": "Block",
+     "access": "Text, JSON and Suricata.",
+     "terms": "Free for not-for-profit use. Business use may need a paid plan."
+    },
+    {
+     "name": "C2IntelFeeds",
+     "url": "https://github.com/drb-ra/C2IntelFeeds",
+     "provides": "C2 IP addresses and domains found by internet scanning, in verified and unverified lists.",
+     "use": "Detect, block",
+     "access": "GitHub. Text, CSV and JSON, with 7, 30 and 90-day windows.",
+     "terms": "Free, non-commercial only (CC BY-NC-SA 4.0)."
+    },
+    {
+     "name": "Malpedia",
+     "url": "https://malpedia.caad.fkie.fraunhofer.de/",
+     "provides": "Reference library of malware families, reports and YARA rules from Fraunhofer FKIE.",
+     "use": "Investigate",
+     "access": "Website. Samples and non-public rules need an invitation.",
+     "terms": "Free."
+    },
+    {
+     "name": "MalShare",
+     "url": "https://malshare.com/",
+     "provides": "Public repository of malware samples.",
+     "use": "Investigate",
+     "access": "Free API key, 2,000 calls a day.",
+     "terms": "Free."
+    },
+    {
+     "name": "Hybrid Analysis",
+     "url": "https://hybrid-analysis.com/",
+     "provides": "Sandbox reports on suspicious files and URLs.",
+     "use": "Investigate",
+     "access": "Website, API and a public JSON feed.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "ESET Malware IOCs",
+     "url": "https://github.com/eset/malware-ioc",
+     "provides": "Indicators from ESET's published malware research.",
+     "use": "Detect, investigate",
+     "access": "GitHub.",
+     "terms": "Free."
+    },
+    {
+     "name": "Unit 42 Timely Threat Intel",
+     "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel",
+     "provides": "Indicators behind Palo Alto Networks Unit 42's social media posts on active threats.",
+     "use": "Detect, investigate",
+     "access": "GitHub. Text files.",
+     "terms": "Free, provided as is."
+    }
+   ]
+  },
+  {
+   "name": "IP Blocklists and Reputation",
+   "about": "Addresses seen attacking, scanning, spamming or under criminal control.",
+   "feeds": [
+    {
+     "name": "Spamhaus DROP",
+     "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
+     "provides": "Networks controlled by spam and cybercrime operations, with very few false positives.",
+     "use": "Block",
+     "access": "No sign-up. JSON for IPv4, IPv6 and ASNs. Changes daily.",
+     "terms": "Free for anyone. Other Spamhaus data is paid or limited."
+    },
+    {
+     "name": "DShield (SANS Internet Storm Center)",
+     "url": "https://isc.sans.edu/",
+     "provides": "The top 20 attacking /24 networks over the last three days, plus scan data.",
+     "use": "Block, investigate",
+     "access": "No sign-up. Text list and API in XML or JSON.",
+     "terms": "Free, no resale. Block list is non-commercial (CC BY-NC-SA)."
+    },
+    {
+     "name": "CINS Army List",
+     "url": "https://cinsscore.com/",
+     "provides": "About 15,000 IP addresses with poor reputation, from Sentinel sensors.",
+     "use": "Block",
+     "access": "No sign-up. Text.",
+     "terms": "Free."
+    },
+    {
+     "name": "blocklist.de",
+     "url": "https://www.blocklist.de/en/export.html",
+     "provides": "IP addresses that attacked servers in the last 48 hours, grouped by service.",
+     "use": "Block",
+     "access": "No sign-up. Text, DNS and API. Refreshed every 30 minutes.",
+     "terms": "Free."
+    },
+    {
+     "name": "Binary Defense Banlist",
+     "url": "https://www.binarydefense.com/banlist.txt",
+     "provides": "IP addresses from the Artillery threat feed.",
+     "use": "Block",
+     "access": "No sign-up. Text.",
+     "terms": "Free, but not for resale or paid services."
+    },
+    {
+     "name": "FireHOL IP Lists",
+     "url": "https://iplists.firehol.org/",
+     "provides": "Combines and compares public IP lists. Level 1 includes private address ranges, so apply it only to internet-facing traffic.",
+     "use": "Block",
+     "access": "No sign-up. Text, on its website and GitHub.",
+     "terms": "Free. Each source list keeps its own terms."
+    },
+    {
+     "name": "IPsum",
+     "url": "https://github.com/stamparm/ipsum",
+     "provides": "Merges 30+ public blocklists and shows how many list each IP address.",
+     "use": "Block, enrich",
+     "access": "GitHub. Text. Updated daily.",
+     "terms": "Free, public domain (Unlicense)."
+    },
+    {
+     "name": "CrowdSec Blocklists",
+     "url": "https://www.crowdsec.net/blocklists",
+     "provides": "IP addresses attacking CrowdSec users.",
+     "use": "Block",
+     "access": "Free account. Connects to major firewalls.",
+     "terms": "Top Attackers list is free. Others are paid."
+    },
+    {
+     "name": "AbuseIPDB",
+     "url": "https://www.abuseipdb.com/",
+     "provides": "Community reports of abusive IP addresses.",
+     "use": "Enrich, block",
+     "access": "Free API key. 1,000 checks a day and a blocklist of up to 10,000 IPs.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "GreyNoise",
+     "url": "https://www.greynoise.io/",
+     "provides": "Shows which IP addresses scan the whole internet, to help cut alert noise.",
+     "use": "Enrich",
+     "access": "Free account, up to 50 searches a week.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "Project Honey Pot",
+     "url": "https://www.projecthoneypot.org/list_of_ips.php",
+     "provides": "IP addresses that harvest emails, send spam or attack websites.",
+     "use": "Enrich, block",
+     "access": "Website. Full lists need a free login.",
+     "terms": "Free."
+    },
+    {
+     "name": "Dataplane.org",
+     "url": "https://dataplane.org/",
+     "provides": "Scanning and login attempts seen by 300+ sensors on six continents.",
+     "use": "Detect, enrich",
+     "access": "Downloadable signals.",
+     "terms": "Free, from a nonprofit."
+    },
+    {
+     "name": "Team Cymru Bogons",
+     "url": "https://www.team-cymru.com/bogon-networks",
+     "provides": "Reserved and unallocated address space that should not appear on the internet.",
+     "use": "Block",
+     "access": "BGP, HTTP, DNS and other formats.",
+     "terms": "Free."
+    }
+   ]
+  },
+  {
+   "name": "Phishing and Malicious Domains",
+   "about": "Phishing pages, unsafe URLs and domains to block.",
+   "feeds": [
+    {
+     "name": "OpenPhish",
+     "url": "https://openphish.com/phishing_feeds.html",
+     "provides": "Live phishing URLs.",
+     "use": "Detect",
+     "access": "Community feed is a text file, updated every 12 hours.",
+     "terms": "Community feed is for personal use, not security operations. Paid for business."
+    },
+    {
+     "name": "PhishTank",
+     "url": "https://phishtank.org/",
+     "provides": "Community-verified phishing URLs, run by Cisco Talos.",
+     "use": "Block, investigate",
+     "access": "Free key for automated downloads. CSV, XML and other formats, updated hourly.",
+     "terms": "Free."
+    },
+    {
+     "name": "PhishStats",
+     "url": "https://phishstats.info/",
+     "provides": "Phishing URLs with scores, IP addresses and countries.",
+     "use": "Detect, investigate",
+     "access": "Free account and API, 150 requests a day.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "Phishing.Database",
+     "url": "https://github.com/Phishing-Database/Phishing.Database",
+     "provides": "Phishing domains and links, tested to see which are still active.",
+     "use": "Block",
+     "access": "GitHub. Text.",
+     "terms": "Free."
+    },
+    {
+     "name": "CERT Polska Warning List",
+     "url": "https://cert.pl/en/warning-list/",
+     "provides": "Phishing domains aimed at people in Poland.",
+     "use": "Block",
+     "access": "No sign-up. Updated around the clock.",
+     "terms": "Free."
+    },
+    {
+     "name": "HaGeZi Threat Intelligence Feeds",
+     "url": "https://github.com/hagezi/dns-blocklists",
+     "provides": "Malware, phishing, scam and C2 domains for DNS filtering.",
+     "use": "Block",
+     "access": "GitHub. Several DNS and RPZ formats, in three sizes.",
+     "terms": "Free (GPL-3.0)."
+    },
+    {
+     "name": "urlscan.io",
+     "url": "https://urlscan.io/",
+     "provides": "Scans a web page and shows what it loads, with searchable past scans.",
+     "use": "Investigate",
+     "access": "Website and API.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "Google Safe Browsing",
+     "url": "https://developers.google.com/safe-browsing",
+     "provides": "Google's lists of phishing and malware sites.",
+     "use": "Block, enrich",
+     "access": "API key.",
+     "terms": "Free, non-commercial only."
+    },
+    {
+     "name": "Google Web Risk",
+     "url": "https://cloud.google.com/web-risk",
+     "provides": "The commercial version of Safe Browsing.",
+     "use": "Block, enrich",
+     "access": "Google Cloud API.",
+     "terms": "Paid, with 100,000 free lookups a month."
+    }
+   ]
+  },
+  {
+   "name": "Vulnerabilities and Exploitation",
+   "about": "What to patch first.",
+   "feeds": [
+    {
+     "name": "CISA Known Exploited Vulnerabilities (KEV)",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "provides": "Vulnerabilities confirmed as exploited in the wild, with due dates.",
+     "use": "Prioritize",
+     "access": "No sign-up. CSV and JSON.",
+     "terms": "Free for any use (CC0)."
+    },
+    {
+     "name": "Exploit Prediction Scoring System (EPSS)",
+     "url": "https://www.first.org/epss/",
+     "provides": "Daily score for how likely each CVE is to be exploited, from FIRST.",
+     "use": "Prioritize",
+     "access": "No sign-up. Daily CSV and API.",
+     "terms": "Free."
+    },
+    {
+     "name": "VulnCheck KEV",
+     "url": "https://www.vulncheck.com/kev",
+     "provides": "A broader list of exploited vulnerabilities, with evidence.",
+     "use": "Prioritize",
+     "access": "Free community account.",
+     "terms": "Free. Other products are paid."
+    },
+    {
+     "name": "National Vulnerability Database (NVD)",
+     "url": "https://nvd.nist.gov/vuln/data-feeds",
+     "provides": "CVE details, severity scores and affected products, from NIST.",
+     "use": "Enrich",
+     "access": "API and JSON files.",
+     "terms": "Free."
+    },
+    {
+     "name": "CVE List",
+     "url": "https://github.com/CVEProject/cvelistV5",
+     "provides": "The official CVE records.",
+     "use": "Enrich",
+     "access": "GitHub. JSON, updated through the day.",
+     "terms": "Free."
+    },
+    {
+     "name": "European Vulnerability Database (EUVD)",
+     "url": "https://euvd.enisa.europa.eu/",
+     "provides": "ENISA's vulnerability database, including exploited and critical lists.",
+     "use": "Prioritize, enrich",
+     "access": "No sign-up. API.",
+     "terms": "Free."
+    },
+    {
+     "name": "OSV.dev",
+     "url": "https://osv.dev/",
+     "provides": "Vulnerabilities in open source packages.",
+     "use": "Enrich",
+     "access": "No sign-up. API and scanner.",
+     "terms": "Free."
+    },
+    {
+     "name": "GitHub Advisory Database",
+     "url": "https://github.com/github/advisory-database",
+     "provides": "Security advisories for open source packages.",
+     "use": "Enrich",
+     "access": "GitHub. OSV format JSON.",
+     "terms": "Free (CC BY 4.0)."
+    }
+   ]
+  },
+  {
+   "name": "Sharing Communities and Threat Context",
+   "about": "Groups, platforms and reference data that add context.",
+   "feeds": [
+    {
+     "name": "LevelBlue Open Threat Exchange (OTX)",
+     "url": "https://otx.alienvault.com/",
+     "provides": "Community platform, formerly AlienVault OTX, with millions of indicators.",
+     "use": "Detect, investigate",
+     "access": "Free account. API, SDK and STIX/TAXII.",
+     "terms": "Free."
+    },
+    {
+     "name": "MISP Default Feeds",
+     "url": "https://www.misp-project.org/feeds/",
+     "provides": "111 public feeds from 54 providers, ready to load into MISP.",
+     "use": "Detect, enrich",
+     "access": "MISP, CSV and text.",
+     "terms": "Free. Each feed keeps its own terms."
+    },
+    {
+     "name": "CIRCL OSINT Feed",
+     "url": "https://www.circl.lu/doc/misp/feed-osint/",
+     "provides": "Threat events curated by Luxembourg's CIRCL.",
+     "use": "Detect, investigate",
+     "access": "No sign-up. MISP format.",
+     "terms": "Free."
+    },
+    {
+     "name": "Emerging Threats (ET) Open",
+     "url": "https://community.emergingthreats.net/",
+     "provides": "Network detection rules for current threats.",
+     "use": "Detect",
+     "access": "No sign-up. Suricata and Snort rules.",
+     "terms": "Free. ET Pro is paid."
+    },
+    {
+     "name": "Shadowserver Reports",
+     "url": "https://www.shadowserver.org/what-we-do/network-reporting/get-reports/",
+     "provides": "Daily reports on exposed or compromised systems in your own network.",
+     "use": "Fix exposures",
+     "access": "Request access. Email or API.",
+     "terms": "Free."
+    },
+    {
+     "name": "CISA Automated Indicator Sharing (AIS)",
+     "url": "https://www.cisa.gov/ais",
+     "provides": "Two-way exchange of threat indicators between government and industry.",
+     "use": "Detect",
+     "access": "Join as a participant.",
+     "terms": "Free."
+    },
+    {
+     "name": "Member ISACs",
+     "url": "https://www.nationalisacs.org/members",
+     "provides": "Sector groups that share threat information with members.",
+     "use": "Investigate",
+     "access": "Membership.",
+     "terms": "Varies by group."
+    },
+    {
+     "name": "Ransomware.live",
+     "url": "https://www.ransomware.live/",
+     "provides": "Victims and groups seen on ransomware leak sites.",
+     "use": "Investigate",
+     "access": "Free API key. JSON and STIX/TAXII.",
+     "terms": "Free. Read the terms before business use."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "url": "https://attack.mitre.org/resources/attack-data-and-tools/",
+     "provides": "Attacker tactics and techniques. Reference data, not indicators.",
+     "use": "Map detections",
+     "access": "STIX and Excel.",
+     "terms": "Free."
+    },
+    {
+     "name": "TweetFeed",
+     "url": "https://tweetfeed.live/",
+     "provides": "Indicators that researchers post on X.",
+     "use": "Investigate",
+     "access": "No sign-up. CSV and API.",
+     "terms": "Free."
+    },
+    {
+     "name": "IBM X-Force Exchange",
+     "url": "https://exchange.xforce.ibmcloud.com/",
+     "provides": "Threat research, reputation data and shared collections.",
+     "use": "Investigate",
+     "access": "Free IBMid. Website and API.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "Pulsedive",
+     "url": "https://pulsedive.com/",
+     "provides": "Indicator search with risk and context.",
+     "use": "Enrich",
+     "access": "Free account. API and bulk feed are paid add-ons.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "threatfeeds.io",
+     "url": "https://threatfeeds.io/",
+     "provides": "Directory of free feeds. Some of its listings no longer work.",
+     "use": "Discover feeds",
+     "access": "Website.",
+     "terms": "Free."
+    }
+   ]
+  },
+  {
+   "name": "Lookup Tools",
+   "about": "Check one address, file or domain at a time.",
+   "feeds": [
+    {
+     "name": "VirusTotal",
+     "url": "https://www.virustotal.com/",
+     "provides": "Checks files, URLs, domains and IP addresses against many security engines.",
+     "use": "Investigate",
+     "access": "Free API key. 500 requests a day, 4 a minute.",
+     "terms": "Free API is not for commercial products. Paid for business."
+    },
+    {
+     "name": "Cisco Talos Intelligence Center",
+     "url": "https://talosintelligence.com/reputation_center",
+     "provides": "IP address and domain reputation.",
+     "use": "Investigate",
+     "access": "Website.",
+     "terms": "Free."
+    },
+    {
+     "name": "MxToolbox",
+     "url": "https://mxtoolbox.com/problem/blacklist/",
+     "provides": "Checks whether a mail server is on email blocklists.",
+     "use": "Investigate",
+     "access": "Website.",
+     "terms": "Free and paid."
+    },
+    {
+     "name": "IPVoid",
+     "url": "https://www.ipvoid.com/ip-blacklist-check/",
+     "provides": "Checks an IP address against 80+ blocklists.",
+     "use": "Investigate",
+     "access": "Website.",
+     "terms": "Free. API is paid."
+    },
+    {
+     "name": "MANRS Observatory",
+     "url": "https://observatory.manrs.org/",
+     "provides": "Shows how well networks follow routing security practices.",
+     "use": "Assess networks",
+     "access": "Website.",
+     "terms": "Free."
+    }
+   ]
+  },
+  {
+   "name": "Commercial Threat Intelligence",
+   "about": "Paid services with analyst research, support and wider coverage.",
+   "feeds": [
+    {
+     "name": "Google Threat Intelligence",
+     "url": "https://cloud.google.com/security/products/threat-intelligence",
+     "provides": "Combines Mandiant research, VirusTotal and Google data.",
+     "use": "Detect, investigate",
+     "access": "Platform and API.",
+     "terms": "Paid."
+    },
+    {
+     "name": "Recorded Future",
+     "url": "https://www.recordedfuture.com/",
+     "provides": "Risk-scored intelligence on threats, vulnerabilities and third parties.",
+     "use": "Detect, prioritize",
+     "access": "Platform and API.",
+     "terms": "Paid."
+    },
+    {
+     "name": "CrowdStrike Threat Intelligence",
+     "url": "https://www.crowdstrike.com/en-us/platform/threat-intelligence/",
+     "provides": "Adversary tracking, reports and indicators.",
+     "use": "Detect, investigate",
+     "access": "Platform and API.",
+     "terms": "Paid."
+    }
+   ]
+  }
+ ],
+ "start": [
+  [
+   "Patch first",
+   "CISA KEV, then EPSS for everything KEV does not cover."
+  ],
+  [
+   "Block",
+   "Spamhaus DROP. It is free for anyone and rarely blocks good traffic."
+  ],
+  [
+   "Detect",
+   "ET Open rules in Suricata or Snort."
+  ],
+  [
+   "Check your own network",
+   "Shadowserver's free daily reports."
+  ],
+  [
+   "Share and enrich",
+   "OTX or the MISP default feeds."
+  ]
+ ],
+ "tips": [
+  "Read the terms first. Many free feeds limit or ban business use.",
+  "Run a new feed in alert mode before you block with it.",
+  "Expire old indicators. IP addresses often change hands.",
+  "Keep an allowlist of your own services and key partners.",
+  "Fetch no more often than the provider updates. Some block heavy users."
+ ],
+ "faq": [
+  [
+   "Which threat feeds can a business use for free?",
+   "CISA KEV (CC0), Spamhaus DROP, IPsum (Unlicense) and the GitHub Advisory Database (CC BY 4.0) all state open terms. For other feeds, read the provider's terms first."
+  ],
+  [
+   "Which free feeds restrict business use?",
+   "OpenPhish's community feed, Google Safe Browsing, C2IntelFeeds, the DShield block list and VirusTotal's free API do. The free abuse.ch feeds are for not-for-profit use, and Binary Defense bars resale and paid services."
+  ],
+  [
+   "Do abuse.ch feeds need an account?",
+   "Yes for URLhaus, ThreatFox and MalwareBazaar. Downloads need a free Auth-Key from auth.abuse.ch."
+  ],
+  [
+   "Why is Feodo Tracker empty?",
+   "abuse.ch says takedowns of Emotet in 2021 and Operation Endgame in 2024 left no active servers for the malware it tracks. ThreatFox and C2IntelFeeds cover newer C2 servers."
+  ],
+  [
+   "What is the difference between a threat feed and a lookup tool?",
+   "A feed is data you load into a firewall, SIEM or detection tool. A lookup tool answers questions about one indicator at a time."
+  ]
+ ]
+}

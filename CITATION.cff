@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or adapt this list, please cite it as below."
+title: "Awesome Threat Feeds"
+type: dataset
+authors:
+  - given-names: Anshu
+    family-names: Gupta
+    affiliation: Fixin Security
+    website: "https://www.linkedin.com/in/fromanshu/"
+url: "https://anshug.github.io/awesome-threat-feeds/"
+repository-code: "https://github.com/anshug/awesome-threat-feeds"
+license: CC-BY-4.0
+keywords:
+  - threat intelligence
+  - threat feeds
+  - indicators of compromise
+  - blocklist
