@@ -6,7 +6,7 @@
 
 **{{COUNT}} threat feeds, detection rules, advisories and lookup tools, with what each one provides, how to get it and whether you can use it at work.**
 
-**[Web page](https://anshug.github.io/awesome-threat-feeds/)** | [Where to start](#where-to-start) | [Feeds](#feeds) | [Tips](#tips) | [FAQ](#faq) | [Suggest a feed](#suggest-or-correct-a-feed)
+**[Web page](https://anshug.github.io/awesome-threat-feeds/)** | [Where to start](#where-to-start) | [Starter stacks](#starter-stacks) | [Feeds](#feeds) | [Tips](#tips) | [FAQ](#faq) | [Suggest a feed](#suggest-or-correct-a-feed)
 
 If the list helps you, please star the repo. It helps other defenders find it.
 
@@ -17,6 +17,12 @@ Checked {{UPDATED}}. Terms are summarized from each provider's own pages. They c
 ## Where to Start
 
 {{START}}
+
+## Starter Stacks
+
+Each stack builds on the one before. ET Open includes Spamhaus DROP rules, so if you also block with DROP, turn one of them off.
+
+{{STACKS}}
 
 ## Feeds
 
@@ -30,6 +36,10 @@ Download the list as [CSV](feeds.csv) or [JSON](data.json), or filter it on the 
 
 {{TIPS}}
 
+## What Changed in 2026
+
+{{CHANGES}}
+
 ## FAQ
 
 {{FAQ}}
@@ -40,7 +50,7 @@ Download the list as [CSV](feeds.csv) or [JSON](data.json), or filter it on the 
 
 ## Weekly Link Check
 
-A [GitHub Action](.github/workflows/link-check.yml) checks every link once a week. It opens an issue when a page is gone, or when a listed GitHub repo is archived or has had no changes for six months. It does not test the data inside each feed.
+A [GitHub Action](.github/workflows/link-check.yml) checks every link once a week. It opens an issue when a page is gone, or when a listed GitHub repo is archived or has had no changes for 90 days. It does not test the data inside each feed.
 
 ## License
 

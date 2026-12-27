@@ -2,14 +2,14 @@
 """Check the links in data.json and write any problems to a report: python3 scripts/check_links.py report.md
 
 Reports pages that are gone (404, 410 or no such host) and GitHub repos that are archived or
-unchanged for 180 days. Sites that block automated checks are only counted, since a 403 does
+unchanged for 90 days. Sites that block automated checks are only counted, since a 403 does
 not mean that a feed is down.
 """
 import json, os, re, socket, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-STALE_DAYS = 180
+STALE_DAYS = 90
 UA = "awesome-threat-feeds link check (+https://github.com/anshug/awesome-threat-feeds)"
 
 
