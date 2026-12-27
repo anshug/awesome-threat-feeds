@@ -1,0 +1,43 @@
+name: Suggest or correct a feed
+description: Add a feed, or fix a row that is wrong or out of date.
+title: "[Feed] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Feed name and link
+      description: Link to the provider's own page.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want to do?
+      options:
+        - Suggest a new feed
+        - Correct a row
+        - Report a feed that is empty, stale or gone
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What it provides, or what should change
+      description: For a new feed, include the formats, how often it updates and whether it needs an account.
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: Link to the license or terms
+      description: Especially anything about business use.
+  - type: textarea
+    id: problems
+    attributes:
+      label: Known false positives or limits
+  - type: checkboxes
+    id: tie
+    attributes:
+      label: Disclosure
+      options:
+        - label: I work for or have a financial interest in this provider.

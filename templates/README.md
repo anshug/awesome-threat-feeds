@@ -1,10 +1,10 @@
-![Awesome Threat Feeds: threat intelligence feeds, blocklists and lookup tools. By Anshu Gupta, with the Tejas, G-CISO and Fixin Security logos.](assets/banner.jpg)
+![Awesome Threat Feeds: what each feed provides, how to get it and whether you can use it at work. By Anshu Gupta, with the Tejas, G-CISO and Fixin Security logos.](assets/banner.jpg)
 
 # Awesome Threat Feeds
 
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/anshug/awesome-threat-feeds)](https://github.com/anshug/awesome-threat-feeds/stargazers)
 
-**{{COUNT}} threat intelligence feeds, blocklists and lookup tools, with what each one provides, how to get it and whether you can use it at work.**
+**{{COUNT}} threat feeds, detection rules, advisories and lookup tools, with what each one provides, how to get it and whether you can use it at work.**
 
 **[Web page](https://anshug.github.io/awesome-threat-feeds/)** | [Where to start](#where-to-start) | [Feeds](#feeds) | [Tips](#tips) | [FAQ](#faq) | [Suggest a feed](#suggest-or-correct-a-feed)
 
@@ -20,6 +20,10 @@ Checked {{UPDATED}}. Terms are summarized from each provider's own pages. They c
 
 ## Feeds
 
+"Block" marks a feed to consider for blocking after you test it. Under Business use, "Yes" means the license or terms allow it, sometimes with attribution. "Check terms" means I have not confirmed it, so read the terms or ask the provider.
+
+Download the list as [CSV](feeds.csv) or [JSON](data.json), or filter it on the [web page](https://anshug.github.io/awesome-threat-feeds/#list).
+
 {{LIST}}
 
 ## Tips
@@ -32,10 +36,10 @@ Checked {{UPDATED}}. Terms are summarized from each provider's own pages. They c
 
 ## Suggest or Correct a Feed
 
-[Open an issue](https://github.com/anshug/awesome-threat-feeds/issues) with the link and what should change. For a pull request, edit `data.json` and run `python3 build.py`, which rebuilds the README and web page.
+[Fill in the short form](https://github.com/anshug/awesome-threat-feeds/issues/new?template=suggest-a-feed.yml) with the link, the terms and what should change. For a pull request, edit `data.json` and run `python3 build.py`, which rebuilds the README, web page and CSV.
 
 ## License
 
-Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can use, share and adapt the list, including commercially, with attribution. For example: "Awesome Threat Feeds by [Anshu Gupta](https://www.linkedin.com/in/fromanshu/), licensed under CC BY 4.0", with a link to the license and a note if you changed it. The feeds themselves keep their own terms.
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can use, share and adapt the list, including commercially, with attribution. For example: "Awesome Threat Feeds by [Anshu Gupta](https://www.linkedin.com/in/fromanshu/), licensed under CC BY 4.0", with a link to the license and a note if you changed it. This license covers the list itself. The linked feeds, rules and tools keep their own terms, and a listing here does not give you permission to use, resell or redistribute them.
 
 Copyright 2026 [Anshu Gupta](https://www.linkedin.com/in/fromanshu/). A listing is not an endorsement. Provided as is, without warranty of any kind.
