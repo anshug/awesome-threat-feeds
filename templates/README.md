@@ -46,6 +46,8 @@ Download the full list as [CSV](feeds.csv) or [JSON](data.json), or filter it on
 
 {{TIPS}}
 
+Preparing for AI-driven attacks such as ARTEX? The [ARTEX Defense Hub](https://anshug.github.io/artex-defense-hub/) has detection rules, a hardening checklist and a response playbook.
+
 ## What Changed in 2026
 
 {{CHANGES}}

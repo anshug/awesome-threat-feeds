@@ -244,6 +244,8 @@ Paid services with analyst research, support and wider coverage. These are three
 - Fetch no more often than the provider updates. Some block heavy users.
 - Test whether a new feed earns its place. Track the confirmed cases it adds, the time it saves and the wrong blocks it causes. Keep it only if it changes decisions, covers a gap or meets a requirement.
 
+Preparing for AI-driven attacks such as ARTEX? The [ARTEX Defense Hub](https://anshug.github.io/artex-defense-hub/) has detection rules, a hardening checklist and a response playbook.
+
 ## What Changed in 2026
 
 - **April:** NVD began enriching priority CVEs first. Others may have no NVD severity score, so check CISA Vulnrichment or the CVE record. [Source](https://www.nist.gov/itl/nvd)
