@@ -10,43 +10,43 @@
      "url": "https://urlhaus.abuse.ch/",
      "provides": "Web addresses that distribute malware.",
      "use": "Block, detect",
-     "access": "Free Auth-Key. CSV, JSON, MISP, RPZ, Snort and Suricata. Refreshed every 5 minutes.",
+     "access": "Free Auth-Key. CSV, JSON, RPZ, Snort, Suricata and API. MISP events are daily.",
      "terms": "Free for not-for-profit use. Business use may need a paid plan, sold through Spamhaus.",
      "work": "With conditions",
      "src": "https://abuse.ch/terms-of-use/",
      "types": "URLs",
      "signup": "Free account or key",
-     "updates": "Every 5 minutes",
+     "updates": "Every 5 minutes (MISP daily)",
      "status": "No known issue",
-     "formats": "MISP, Suricata/Snort, DNS/RPZ, CSV, JSON"
+     "formats": "MISP, Suricata/Snort, DNS/RPZ, CSV, JSON, API"
     },
     {
      "name": "ThreatFox (abuse.ch)",
      "url": "https://threatfox.abuse.ch/",
-     "provides": "IP addresses, domains, URLs and hashes tied to malware. Indicators expire after 6 months.",
+     "provides": "IP addresses, domains, URLs and hashes tied to malware. Exports and the API drop indicators after 6 months.",
      "use": "Detect, investigate",
-     "access": "Free Auth-Key. JSON, CSV, MISP, RPZ and Suricata.",
+     "access": "Free Auth-Key. JSON, CSV, RPZ, Suricata and API. MISP events are daily.",
      "terms": "Free for not-for-profit use. Business use may need a paid plan, sold through Spamhaus.",
      "work": "With conditions",
      "src": "https://abuse.ch/terms-of-use/",
      "types": "IPs, Domains, URLs, File hashes",
      "signup": "Free account or key",
-     "updates": "Not stated",
+     "updates": "Every 5 minutes (RPZ, hosts and Suricata)",
      "status": "No known issue",
-     "formats": "MISP, Suricata/Snort, DNS/RPZ, CSV, JSON"
+     "formats": "MISP, Suricata/Snort, DNS/RPZ, CSV, JSON, API"
     },
     {
      "name": "MalwareBazaar (abuse.ch)",
      "url": "https://bazaar.abuse.ch/",
      "provides": "Malware samples and file hashes shared by the community.",
      "use": "Detect, investigate",
-     "access": "Free Auth-Key. CSV, text, MISP and API. Recent additions refresh every 5 minutes.",
+     "access": "Free Auth-Key. CSV, text, MISP and API. Hashes from the last 48 hours refresh every 5 minutes, and the full list every hour.",
      "terms": "Free for not-for-profit use. Business use may need a paid plan, sold through Spamhaus.",
      "work": "With conditions",
      "src": "https://abuse.ch/terms-of-use/",
      "types": "Malware samples, File hashes",
      "signup": "Free account or key",
-     "updates": "Every 5 minutes",
+     "updates": "Every 5 minutes (recent), hourly (full)",
      "status": "No known issue",
      "formats": "MISP, CSV, Text, API"
     },
@@ -77,14 +77,14 @@
      "status": "Empty",
      "types": "IPs",
      "signup": "None",
-     "updates": "Not stated",
+     "updates": "Every 5 minutes",
      "formats": "Suricata/Snort, JSON, Text"
     },
     {
      "name": "C2IntelFeeds",
      "url": "https://github.com/drb-ra/C2IntelFeeds",
      "provides": "C2 IP addresses and domains found by internet scanning. The verified lists remove known benign systems. The unverified lists may contain false positives.",
-     "use": "Detect, block",
+     "use": "Detect, investigate",
      "access": "GitHub. Text, CSV and JSON, with 7, 30 and 90-day windows.",
      "terms": "Free, non-commercial only (CC BY-NC-SA 4.0).",
      "work": "No",
@@ -99,15 +99,15 @@
      "url": "https://malshare.com/",
      "provides": "Public repository of malware samples.",
      "use": "Investigate",
-     "access": "Free API key. Hash lists cover the past 24 hours.",
+     "access": "Free API key. JSON or text lists of hashes from the past 24 hours.",
      "terms": "Free. Read the terms of service first.",
      "work": "Check terms",
      "src": "https://malshare.com/doc.php",
      "types": "Malware samples, File hashes",
      "signup": "Free account or key",
-     "updates": "Daily",
+     "updates": "On demand",
      "status": "No known issue",
-     "formats": "API"
+     "formats": "JSON, Text, API"
     },
     {
      "name": "ESET Malware IOCs",
@@ -121,7 +121,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "GitHub files"
+     "formats": "GitHub files",
+     "src": "https://github.com/eset/malware-ioc/blob/master/LICENSE"
     },
     {
      "name": "Unit 42 Timely Threat Intel",
@@ -135,7 +136,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "Text"
+     "formats": "Text",
+     "src": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/LICENSE"
     },
     {
      "name": "OpenSSF Malicious Packages",
@@ -149,7 +151,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "OSV, JSON"
+     "formats": "OSV, JSON",
+     "src": "https://github.com/ossf/malicious-packages/blob/main/LICENSE"
     },
     {
      "name": "Volexity Threat Intel",
@@ -163,7 +166,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "Suricata/Snort, YARA, CSV"
+     "formats": "Suricata/Snort, YARA, CSV",
+     "src": "https://github.com/volexity/threat-intel/blob/main/LICENSE.txt"
     }
    ]
   },
@@ -203,16 +207,17 @@
     {
      "name": "DShield (SANS Internet Storm Center)",
      "url": "https://isc.sans.edu/",
-     "provides": "The top 20 attacking /24 networks over the last three days, plus scan data.",
+     "provides": "The top 20 /24 networks scanning the internet over the last three days, plus scan data. A listed network does not make every address in it malicious.",
      "use": "Block, investigate",
      "access": "No sign-up. Text list and API in XML or JSON.",
-     "terms": "Free, no resale. Block list is non-commercial (CC BY-NC-SA).",
-     "work": "No",
+     "terms": "Terms conflict. The site allows use with attribution but no resale, while the block list file carries a non-commercial license (CC BY-NC-SA 2.5). Ask before business use.",
+     "work": "Check terms",
      "types": "IP ranges",
      "signup": "None",
      "updates": "Not stated",
      "status": "No known issue",
-     "formats": "JSON, Text, API"
+     "formats": "JSON, Text, API",
+     "src": "https://isc.sans.edu/feeds_doc.html"
     },
     {
      "name": "CINS Army List",
@@ -309,7 +314,7 @@
      "work": "Paid plan",
      "types": "IPs",
      "signup": "Free account or key",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "src": "https://www.abuseipdb.com/legal",
      "formats": "API"
@@ -319,15 +324,15 @@
      "url": "https://www.greynoise.io/",
      "provides": "Shows which IP addresses scan the whole internet, to help cut alert noise. Many scanners are harmless.",
      "use": "Enrich",
-     "access": "Free account, up to 50 searches a week.",
+     "access": "Free account, with 50 searches a week across the website and API. The API needs a business email.",
      "terms": "Free and paid. Use is limited to your own internal or non-commercial purposes.",
      "work": "With conditions",
      "types": "IPs",
      "signup": "Free account or key",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "src": "https://www.greynoise.io/terms",
-     "formats": "Website"
+     "formats": "Website, API"
     },
     {
      "name": "Project Honey Pot",
@@ -411,29 +416,30 @@
      "url": "https://phishtank.org/",
      "provides": "Community-verified phishing URLs, run by Cisco Talos.",
      "use": "Block, investigate",
-     "access": "Free key for automated downloads. CSV, XML and other formats, updated hourly.",
+     "access": "JSON, CSV and XML, updated hourly. A few downloads a day without a key. New registration is paused.",
      "terms": "Free download. The site links to Cisco's license agreement and states no separate data license.",
      "src": "https://phishtank.org/developer_info.php",
      "work": "Check terms",
      "types": "URLs",
-     "signup": "Free account or key",
+     "signup": "Varies",
      "updates": "Hourly",
      "status": "No known issue",
-     "formats": "CSV"
+     "formats": "JSON, CSV"
     },
     {
      "name": "PhishStats",
      "url": "https://phishstats.info/",
      "provides": "Phishing URLs with scores, IP addresses and countries.",
      "use": "Detect, investigate",
-     "access": "Free account and API, 150 requests a day.",
-     "terms": "Free and paid.",
-     "work": "Check terms",
+     "access": "API. 50 requests a day without an account, or 150 with a free key.",
+     "terms": "Free and paid, for security research and threat intelligence. Sharing or reselling the raw data needs written permission.",
+     "work": "With conditions",
      "types": "URLs, IPs",
-     "signup": "Free account or key",
+     "signup": "Varies",
      "updates": "Not stated",
      "status": "No known issue",
-     "formats": "API"
+     "formats": "API",
+     "src": "https://phishstats.info/terms"
     },
     {
      "name": "Phishing.Database",
@@ -447,21 +453,23 @@
      "signup": "None",
      "updates": "Not stated",
      "status": "No known issue",
-     "formats": "Text"
+     "formats": "Text",
+     "src": "https://github.com/Phishing-Database/Phishing.Database/blob/master/LICENSE"
     },
     {
      "name": "CERT Polska Warning List",
      "url": "https://cert.pl/en/warning-list/",
-     "provides": "Phishing domains aimed at people in Poland.",
+     "provides": "Phishing domains aimed at people in Poland. Block a listed name and everything under it, but not its parent domain.",
      "use": "Block",
-     "access": "No sign-up. Updated around the clock.",
-     "terms": "Free.",
-     "work": "Check terms",
+     "access": "No sign-up. Text, JSON, XML, hosts, adblock and RPZ. Check every 5 minutes and stop blocking names that are removed.",
+     "terms": "Free for any purpose, including commercial. No guarantee of accuracy.",
+     "work": "Yes",
      "types": "Domains",
      "signup": "None",
      "updates": "Around the clock",
      "status": "No known issue",
-     "formats": "Text, JSON"
+     "formats": "DNS/RPZ, JSON, Text",
+     "src": "https://cert.pl/en/warning-list/"
     },
     {
      "name": "HaGeZi Threat Intelligence Feeds",
@@ -490,7 +498,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "MISP, CSV, JSON"
+     "formats": "MISP, CSV, JSON",
+     "src": "https://github.com/infobloxopen/threat-intelligence/blob/main/LICENSE"
     },
     {
      "name": "Google Safe Browsing",
@@ -534,7 +543,7 @@
      "access": "No sign-up. CSV and JSON.",
      "terms": "Free for any use (CC0).",
      "work": "Yes",
-     "src": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+     "src": "https://github.com/cisagov/kev-data/blob/develop/LICENSE",
      "types": "CVEs",
      "signup": "None",
      "updates": "As published",
@@ -562,7 +571,7 @@
      "provides": "A broader list of exploited vulnerabilities, with evidence. Free accounts also get an NVD-compatible API and a list of C2 servers.",
      "use": "Prioritize",
      "access": "Free community account.",
-     "terms": "Free, including in commercial products, with prominent credit to VulnCheck. Other products are paid.",
+     "terms": "Free, including in commercial products, with prominent credit to VulnCheck. Its other free data has its own terms.",
      "work": "Yes",
      "types": "CVEs",
      "signup": "Free account or key",
@@ -576,13 +585,13 @@
      "url": "https://nvd.nist.gov/vuln/data-feeds",
      "provides": "CVE details, severity scores and affected products, from NIST. Since April 2026 it enriches priority CVEs first, so others may lack NVD data.",
      "use": "Enrich",
-     "access": "API and JSON 2.0 files.",
+     "access": "API and JSON 2.0 files. Recent and modified files refresh every 2 hours, and yearly files daily.",
      "terms": "Free, public domain. Apps that use it are asked to say that NVD does not endorse them.",
      "src": "https://nvd.nist.gov/general/FAQ-Sections/General-FAQs",
      "work": "Yes",
      "types": "CVEs",
      "signup": "None",
-     "updates": "Within an hour of CVE publication",
+     "updates": "CVEs usually within an hour, before scoring",
      "status": "No known issue",
      "formats": "JSON, API"
     },
@@ -598,7 +607,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "JSON"
+     "formats": "JSON",
+     "src": "https://github.com/cisagov/vulnrichment/blob/develop/LICENSE"
     },
     {
      "name": "CVE List",
@@ -655,7 +665,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "OSV, JSON"
+     "formats": "OSV, JSON",
+     "src": "https://github.com/github/advisory-database/blob/main/LICENSE.md"
     },
     {
      "name": "Exploit Database",
@@ -748,6 +759,49 @@
      "updates": "As published",
      "status": "No known issue",
      "formats": "CSAF, JSON, RSS, API"
+    },
+    {
+     "name": "Red Hat Security Data",
+     "url": "https://access.redhat.com/security/data",
+     "provides": "Red Hat's own record of which products each CVE affects, including those with no fix yet.",
+     "use": "Prioritize",
+     "access": "No sign-up. CSAF and VEX files, OSV, API and RSS.",
+     "terms": "Free with attribution (CC BY 4.0).",
+     "work": "Yes",
+     "types": "CVEs",
+     "signup": "None",
+     "updates": "As published",
+     "formats": "CSAF, OSV, JSON, RSS, API",
+     "status": "No known issue"
+    },
+    {
+     "name": "Kubernetes CVE Feed",
+     "url": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+     "provides": "CVEs announced by the Kubernetes security team. Compare them with the versions you run, or your cloud provider's notes for managed clusters.",
+     "use": "Prioritize",
+     "access": "No sign-up. JSON and RSS. In beta.",
+     "terms": "Free with attribution (CC BY 4.0, the website's license).",
+     "work": "Yes",
+     "src": "https://github.com/kubernetes/website/blob/main/LICENSE",
+     "types": "CVEs",
+     "signup": "None",
+     "updates": "Minutes to hours after an announcement",
+     "formats": "JSON, RSS",
+     "status": "No known issue"
+    },
+    {
+     "name": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/",
+     "provides": "Amazon's notices on vulnerabilities in AWS services and software, marked Important or Informational.",
+     "use": "Prioritize",
+     "access": "No sign-up. RSS covers the last 30 days. The website has the full archive.",
+     "terms": "Free.",
+     "work": "Check terms",
+     "types": "Reports, CVEs",
+     "signup": "None",
+     "updates": "As published",
+     "formats": "RSS, Website",
+     "status": "No known issue"
     }
    ]
   },
@@ -776,13 +830,14 @@
      "provides": "Thousands of log detection rules you can convert for most SIEMs.",
      "use": "Detect, hunt",
      "access": "GitHub. YAML.",
-     "terms": "Free with attribution (Detection Rule License 1.1).",
+     "terms": "Free with attribution (Detection Rule License 1.1). Alerts must keep the rule author's name.",
      "work": "Yes",
      "types": "Log rules",
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "YAML/TOML"
+     "formats": "YAML/TOML",
+     "src": "https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md"
     },
     {
      "name": "YARA Forge",
@@ -805,13 +860,14 @@
      "provides": "Elastic's rules for endpoint, cloud, identity and network logs.",
      "use": "Detect, hunt",
      "access": "GitHub. TOML, built for Elastic Security.",
-     "terms": "Free (Elastic License 2.0). You cannot offer it as a managed service.",
+     "terms": "Free for your own use (Elastic License 2.0). You cannot offer it to others as a hosted or managed service.",
      "work": "With conditions",
      "types": "Log rules",
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "YAML/TOML"
+     "formats": "YAML/TOML",
+     "src": "https://github.com/elastic/detection-rules/blob/main/LICENSE.txt"
     },
     {
      "name": "Splunk Security Content",
@@ -825,7 +881,8 @@
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "YAML/TOML"
+     "formats": "YAML/TOML",
+     "src": "https://github.com/splunk/security_content/blob/develop/LICENSE"
     },
     {
      "name": "MISP Warninglists",
@@ -833,13 +890,14 @@
      "provides": "Well-known services and address ranges that often cause false positives, including AWS, Azure, Google Cloud and the Tranco top sites. A match is a warning, not proof that something is safe.",
      "use": "Reduce false positives",
      "access": "GitHub. JSON, built into MISP.",
-     "terms": "Free (CC0).",
+     "terms": "Free (CC0). The VPN and data center lists from X4BNet keep an MIT notice.",
      "work": "Yes",
-     "types": "Known-good lists",
+     "types": "Warning lists",
      "signup": "None",
      "updates": "As published",
      "status": "No known issue",
-     "formats": "JSON, MISP"
+     "formats": "JSON, MISP",
+     "src": "https://github.com/MISP/misp-warninglists#license"
     }
    ]
   },
@@ -894,9 +952,9 @@
     {
      "name": "Shadowserver Reports",
      "url": "https://www.shadowserver.org/what-we-do/network-reporting/get-reports/",
-     "provides": "Daily reports on exposed or compromised systems in your own network.",
+     "provides": "Daily reports on exposed or compromised systems in network space or domains you control.",
      "use": "Find exposures",
-     "access": "Request access. Email or API.",
+     "access": "Request access and show that you control the network or domain. Email or API.",
      "terms": "Free.",
      "work": "Yes",
      "types": "Your own exposed systems",
@@ -911,13 +969,14 @@
      "provides": "Two-way exchange of threat indicators between government and industry.",
      "use": "Detect",
      "access": "Join as a participant. TAXII 2.1.",
-     "terms": "Free. The US law that protects sharing runs to March 19, 2027 unless Congress extends it.",
+     "terms": "Free. You sign an agreement to take part.",
      "work": "Yes",
      "types": "IPs, Domains, URLs, File hashes",
      "signup": "Membership or approval",
      "updates": "Not stated",
      "status": "No known issue",
-     "formats": "STIX/TAXII"
+     "formats": "STIX/TAXII",
+     "src": "https://www.everycrsreport.com/files/2026-12-15_IF12959_eb80d928e045e9bb85ae4cd25221923a2b1f4f10.html"
     },
     {
      "name": "Member ISACs",
@@ -939,7 +998,7 @@
      "provides": "Victims and groups seen on ransomware leak sites. These are criminals' claims, so confirm them before you act.",
      "use": "Investigate",
      "access": "Free API key for the PRO API, with STIX 2.1 over TAXII 2.1. RSS.",
-     "terms": "Free. The API without a key is for personal use only. Read the terms before business use.",
+     "terms": "Free. Business use of the PRO API is allowed under its terms. The API without a key is for personal use only.",
      "work": "With conditions",
      "src": "https://www.ransomware.live/api",
      "types": "Ransomware claims",
@@ -968,8 +1027,8 @@
      "url": "https://tweetfeed.live/",
      "provides": "Indicators that researchers post on X, collected automatically and not verified.",
      "use": "Investigate",
-     "access": "No sign-up. CSV, JSON, RSS, MISP, STIX and API. Refreshed every 15 minutes.",
-     "terms": "Free for any use (CC0).",
+     "access": "No sign-up. CSV, JSON, RSS, MISP, STIX, TAXII 2.1 and API. Refreshed every 15 minutes.",
+     "terms": "Free for any use (CC0). The optional \"external\" field in the API comes from abuse.ch and follows its terms.",
      "work": "Yes",
      "src": "https://github.com/0xDanielLopez/TweetFeed#balance_scale-license",
      "types": "IPs, Domains, URLs, File hashes",
@@ -1010,23 +1069,24 @@
      "src": "https://docs.virustotal.com/reference/public-vs-premium-api",
      "types": "IPs, Domains, URLs, File hashes",
      "signup": "Free account or key",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "API"
     },
     {
      "name": "urlscan.io",
      "url": "https://urlscan.io/",
-     "provides": "Scans a web page and shows what it loads, with searchable past scans.",
+     "provides": "Scans a web page and shows what it loads, with searchable past scans. Public scans are open to everyone, and unlisted ones are visible to vetted security companies.",
      "use": "Investigate",
      "access": "Website and API.",
      "terms": "Free and paid.",
      "work": "Check terms",
      "types": "URLs, Domains, IPs",
      "signup": "Varies",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
-     "formats": "API"
+     "formats": "API",
+     "src": "https://docs.urlscan.io/pages/visibility"
     },
     {
      "name": "Hybrid Analysis",
@@ -1038,7 +1098,7 @@
      "work": "No",
      "types": "Files, URLs, File hashes",
      "signup": "Varies",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "src": "https://hybrid-analysis.com/terms",
      "formats": "JSON, API"
@@ -1054,7 +1114,7 @@
      "src": "https://abuse.ch/terms-of-use/",
      "types": "YARA rules, Files",
      "signup": "Varies",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "YARA, API"
     },
@@ -1069,7 +1129,7 @@
      "src": "https://account.shodan.io/billing",
      "types": "IPs, Domains",
      "signup": "Free account or key",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "API"
     },
@@ -1084,21 +1144,21 @@
      "src": "https://censys.com/terms-of-service/",
      "types": "IPs, Domains, Certificates",
      "signup": "Free account or key",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "API"
     },
     {
      "name": "Have I Been Pwned",
      "url": "https://haveibeenpwned.com/API/v3",
-     "provides": "Shows which breaches exposed an email address, password or a domain you have verified.",
+     "provides": "Shows which breaches exposed an email address or a domain you have verified. The password check shows only whether a password has leaked and how often, not whose it was.",
      "use": "Investigate, find exposures",
      "access": "Website and API. Passwords API needs no key. Email and domain lookups by API need a paid key.",
      "terms": "Free and paid. Breach data needs attribution (CC BY 4.0).",
      "work": "With conditions",
      "types": "Emails, Passwords, Domains",
      "signup": "Varies",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "API"
     },
@@ -1112,7 +1172,7 @@
      "work": "Check terms",
      "types": "IPs, Domains",
      "signup": "None",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "Website"
     },
@@ -1126,7 +1186,7 @@
      "work": "Check terms",
      "types": "IPs, Domains",
      "signup": "None",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "Website"
     },
@@ -1140,7 +1200,7 @@
      "work": "Check terms",
      "types": "IPs",
      "signup": "None",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "Website"
     },
@@ -1154,7 +1214,7 @@
      "work": "Check terms",
      "types": "IPs, Domains, URLs",
      "signup": "Free account or key",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "API"
     },
@@ -1164,12 +1224,12 @@
      "provides": "Shows who announces an IP range, its routing history and its RPKI status. Useful when you suspect a route hijack.",
      "use": "Investigate",
      "access": "No sign-up for normal use. Website and JSON API.",
-     "terms": "Free. Products and reports built on its routing data must credit RIPE NCC with its logo and a link.",
+     "terms": "Free for network analysis, monitoring, debugging and research. Paid services or products built on it need written permission.",
      "work": "With conditions",
-     "src": "https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/commercial-use/",
+     "src": "https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/",
      "types": "IP ranges, ASNs",
      "signup": "None",
-     "updates": "Not stated",
+     "updates": "On demand",
      "status": "No known issue",
      "formats": "JSON, API"
     }
@@ -1184,7 +1244,7 @@
      "url": "https://attack.mitre.org/resources/attack-data-and-tools/",
      "provides": "Attacker tactics and techniques. Reference data, not indicators.",
      "use": "Reference",
-     "access": "STIX and Excel.",
+     "access": "STIX, Excel and a TAXII 2.1 server.",
      "terms": "Free, including commercial use. Keep MITRE's copyright notice and license.",
      "work": "Yes",
      "types": "Attacker techniques",
@@ -1316,24 +1376,25 @@
   "Run a new feed in alert mode before you block with it. Keep an allowlist and a way to roll back.",
   "Take care with shared IP addresses. Cloud, CDN, VPN and mobile networks put many users behind one address. Do not allowlist a whole cloud provider either, because attackers rent from them too.",
   "Expire old indicators. IP addresses often change hands.",
-  "Do not count copies as proof. FireHOL, IPsum and the MISP default feeds repeat many lists shown here, so three matches can be one sighting. Remove duplicates and keep the original source.",
+  "Count independent sightings, not lists. FireHOL, IPsum and the MISP default feeds repeat many lists shown here, so three matches can be one sighting. Keep the original source and its date.",
   "Treat an empty feed and a failed download differently. Keep the last good copy, with an age limit, and alert on sudden changes in size.",
   "Never upload confidential files or private links to public scanners. Other people may be able to see them.",
   "Follow Traffic Light Protocol (TLP) labels when you share. They set who may see the data. They are not a license.",
-  "Fetch no more often than the provider updates. Some block heavy users."
+  "Fetch no more often than the provider updates. Some block heavy users.",
+  "Test whether a new feed earns its place. Track the confirmed cases it adds, the time it saves and the wrong blocks it causes. Keep it only if it changes decisions, covers a gap or meets a requirement."
  ],
  "faq": [
   [
    "Which threat feeds can a business use for free?",
-   "30 entries on this list are marked \"Yes\" under Business use. Good ones to start with are CISA KEV, Spamhaus DROP, ET Open, Sigma, MISP Warninglists and the GitHub Advisory Database. Some require attribution, so read the terms before you build on them."
+   "33 entries on this list are marked \"Yes\" under Business use. Good ones to start with are CISA KEV, Spamhaus DROP, ET Open, Sigma, MISP Warninglists and the GitHub Advisory Database. Some require attribution, so read the terms before you build on them."
   ],
   [
    "Which free feeds restrict business use?",
-   "OTX, OpenPhish's community feed, Google Safe Browsing, C2IntelFeeds, Malpedia, Hybrid Analysis, the DShield block list, Spamhaus DNS Blocklists, VirusTotal's free API, and free accounts at AbuseIPDB and Censys do. URLhaus, ThreatFox and MalwareBazaar are free for not-for-profit use, and business use may need a paid plan. Binary Defense bars resale and paid services."
+   "OTX, OpenPhish's community feed, Google Safe Browsing, C2IntelFeeds, Malpedia, Hybrid Analysis, Spamhaus DNS Blocklists, VirusTotal's free API, and free accounts at AbuseIPDB and Censys do. URLhaus, ThreatFox and MalwareBazaar are free for not-for-profit use, and business use may need a paid plan. Binary Defense bars resale and paid services. DShield's terms conflict, so ask first."
   ],
   [
    "Do KEV due dates apply to my company?",
-   "Only if you are a US federal civilian agency or run systems for one. Everyone else can use KEV to decide what to fix first. In June 2026, CISA replaced the directive behind the dates (BOD 22-01) with BOD 26-04, which sets deadlines by risk."
+   "The dates bind US federal civilian agencies. The directive also covers systems that contractors run for them, so check your contract. Everyone else can use KEV to decide what to fix first. In June 2026, CISA replaced the directive behind the dates (BOD 22-01) with BOD 26-04, which sets deadlines by risk."
   ],
   [
    "Do abuse.ch feeds need an account?",
@@ -1345,7 +1406,7 @@
   ],
   [
    "Which feeds repeat each other?",
-   "FireHOL Level 1 includes DShield, Spamhaus DROP and Feodo Tracker. IPsum draws on DShield, CINS Army, blocklist.de and Binary Defense. ET Open includes rules built from Spamhaus DROP, DShield and CINS Army. The MISP default feeds include IPsum, URLhaus, ThreatFox, blocklist.de, PhishTank, OpenPhish and the CIRCL OSINT feed. OSV.dev includes OpenSSF Malicious Packages and the GitHub Advisory Database, and the CVE List includes CISA Vulnrichment. Load the original or the combined list, not both, unless you remove duplicates."
+   "FireHOL Level 1 includes DShield, Spamhaus DROP and Feodo Tracker. IPsum draws on DShield, CINS Army, blocklist.de and Binary Defense. ET Open includes rules built from Spamhaus DROP, DShield and CINS Army. The MISP default feeds include IPsum, URLhaus, ThreatFox, blocklist.de, PhishTank, OpenPhish and the CIRCL OSINT feed. OSV.dev includes OpenSSF Malicious Packages and the GitHub Advisory Database, and the CVE List includes CISA Vulnrichment. Remove duplicate alerts first. Before you drop a source, check whether one control only alerts while the other blocks."
   ],
   [
    "What is the difference between a threat feed and a lookup tool?",
@@ -1355,7 +1416,7 @@
  "stacks": [
   [
    "Lean Team, No Budget",
-   "Patch, block and see your own exposure with sources that are free for business.",
+   "Patch, block and see your own exposure with sources that are free for business. Shadowserver reports only on networks and domains you control.",
    [
     "CISA Known Exploited Vulnerabilities (KEV)",
     "CISA Cybersecurity Advisories",
@@ -1395,23 +1456,63 @@
   ],
   [
    "June",
-   "CISA replaced BOD 22-01 with BOD 26-04. KEV due dates for US federal agencies now depend on risk.",
+   "CISA replaced BOD 22-01 with BOD 26-04. KEV due dates for US federal civilian agencies now depend on risk.",
    "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
   ],
   [
    "August",
-   "Microsoft stopped selling Defender Threat Intelligence on its own. It is now part of Defender and Sentinel.",
-   "https://mc.merill.net/message/MC1192257"
+   "Microsoft ended standalone Defender Threat Intelligence subscriptions on August 1. Its features are now in the Defender portal for Defender and Sentinel customers.",
+   "https://learn.microsoft.com/en-us/partner-center/announcements/2026-july"
   ],
   [
    "December",
-   "Congress extended the US law that protects threat sharing to March 19, 2027. CISA's AIS relies on it.",
-   "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/automated-indicator-sharing-ais"
+   "Congress extended the Cybersecurity Information Sharing Act of 2015 to March 19, 2027. If it lapses, legal protections for sharing end, but CISA's AIS service may continue.",
+   "https://www.everycrsreport.com/files/2026-12-15_IF12959_eb80d928e045e9bb85ae4cd25221923a2b1f4f10.html"
   ],
   [
    "December",
    "VulnCheck gave free accounts an NVD-compatible API and a list of C2 servers.",
    "https://www.vulncheck.com/press/community-25000-members-nvd-api-c2-intelligence"
+  ]
+ ],
+ "legend": [
+  [
+   "Yes",
+   "Free for your own organization's security work. Any duties, such as attribution, are listed."
+  ],
+  [
+   "With conditions",
+   "It depends on who you are, how you use it or whether you share it."
+  ],
+  [
+   "Check terms",
+   "The terms are unclear, conflicting or not confirmed here."
+  ],
+  [
+   "Paid plan",
+   "Business use needs a paid plan."
+  ],
+  [
+   "No",
+   "The free version bars commercial use."
+  ]
+ ],
+ "stack_note": "Each stack builds on the one before. ET Open also has rules for Spamhaus DROP networks, but they alert, while DROP on your firewall blocks. Merge the duplicate alerts and check what each control does before you turn one off.",
+ "decisions": [
+  [
+   "A CVE Appears in KEV",
+   "Confirm that you run the affected version. Check the vendor's advice, your exposure and any deadline. A low EPSS score does not cancel evidence of exploitation.",
+   "Owner, action and the date you verified the fix."
+  ],
+  [
+   "A Shared IP Address Matches",
+   "Find the original sighting and its age, then look for a matching domain, URL or endpoint event. If the address is all you have, investigate before you block.",
+   "Scope, expiry date and how to undo the block."
+  ],
+  [
+   "A Supplier Is Named on a Leak Site",
+   "Two trackers that cite the same post are one unverified claim. Check the supplier's own statements and ask your contact privately.",
+   "Your confidence, and what would change it."
   ]
  ]
 }

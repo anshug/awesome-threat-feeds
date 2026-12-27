@@ -137,17 +137,19 @@ th:nth-child(1){width:16%}th:nth-child(2){width:27%}th:nth-child(3){width:11%}th
 .pill{display:inline-block;padding:2px 10px;border-radius:10px;font-size:14px;font-weight:500}.p0{background:#e2f3e6;color:#14532b}.p1{background:#fcefcf;color:#6b4300}.p2{background:#ececec;color:#444}.p3{background:#e2ecfb;color:#17407f}.p4{background:#fbe1de;color:#8f150d}
 .stk{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}.stk>div{border:1px solid var(--line);border-radius:16px;padding:24px}.stk p{color:var(--mute);margin-top:8px;font-size:16px}.stk li{margin-top:10px;font-weight:500;line-height:1.45}@media(max-width:900px){.stk{grid-template-columns:1fr}}
 .ty{display:block;margin-top:6px;color:var(--mute);font-size:14px}
-.flt{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}.flt label{color:var(--mute);font-size:15px}.flt .s{flex:1 1 280px;max-width:560px}.flt .find{margin-top:4px}.flt select{display:block;margin-top:4px;padding:13px 14px;font:inherit;font-size:16px;border:1.5px solid #a99293;border-radius:14px;color:var(--ink);background:#fff;max-width:100%}.flt :focus-visible{outline:3px solid #ff9a90;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:4px}.two h3{margin-top:14px}.leg div{display:grid;grid-template-columns:136px 1fr;gap:12px;margin-top:10px;align-items:start}.leg dd{color:var(--mute);font-size:16px;line-height:1.5}@media(max-width:900px){.two{grid-template-columns:1fr}}.res button{margin-left:12px;font:inherit;font-size:15px;font-weight:500;color:var(--red);background:none;border:1px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer}
+.flt{display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:16px;margin-top:26px}@media(max-width:1100px){.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.flt .s{grid-column:1/-1}}.flt label{color:var(--mute);font-size:15px}.flt .find{margin-top:4px;max-width:none}.flt select{display:block;margin-top:4px;padding:13px 14px;font:inherit;font-size:16px;border:1.5px solid #a99293;border-radius:14px;color:var(--ink);background:#fff;width:100%}.flt :focus,.res button:focus-visible{outline:3px solid #ff9a90;outline-offset:2px}
 .ch{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
 .none{margin-top:28px}
 @media(max-width:1000px){table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}td{border:0;padding:6px 0}td+td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}td .tn{font-size:18px}td.n{text-align:left}}
 @media(max-width:1200px){.dates dl{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.dates dl{grid-template-columns:1fr}}
+@media(max-width:360px){.orgs{flex-wrap:wrap}.who{flex-wrap:wrap}h1{font-size:38px}.leg div{grid-template-columns:1fr;gap:4px}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="hero"><div class="w">
-<nav aria-label="Page"><a href="#start">Where to start</a><a href="#stacks">Starter stacks</a><a href="#list">Feeds</a><a href="#tips">Tips</a><a href="#faq">FAQ</a><a href="https://www.tejascybernetwork.com">Tejas</a><a href="https://github.com/anshug/awesome-threat-feeds">GitHub</a></nav>
+<nav aria-label="Page"><a href="#start">Where to start</a><a href="#stacks">Starter stacks</a><a href="#decide">From match to decision</a><a href="#list">Feeds</a><a href="#tips">Tips</a><a href="#faq">FAQ</a><a href="https://www.tejascybernetwork.com">Tejas</a><a href="https://github.com/anshug/awesome-threat-feeds">GitHub</a></nav>
 <div class="top"><div>
 <h1>Awesome Threat Feeds</h1>
 <p class="lead">{{COUNT}} threat feeds, detection rules, advisories and lookup tools, with what each one provides, how to get it and whether you can use it at work.</p>
@@ -166,17 +168,24 @@ th:nth-child(1){width:16%}th:nth-child(2){width:27%}th:nth-child(3){width:11%}th
 <main>
 <div class="w wide" id="stacks">
 <h2>Starter Stacks</h2>
-<p class="sub">Each stack builds on the one before. ET Open includes Spamhaus DROP rules, so if you also block with DROP, turn one of them off.</p>
+<p class="sub">{{STACKNOTE}}</p>
 <div class="stk">{{STACKS}}</div>
+</div>
+<div class="w wide" id="decide">
+<h2>From Match to Decision</h2>
+<p class="sub">A match is a reason to look, not a verdict. Three common cases:</p>
+<div class="stk">{{DECISIONS}}</div>
 </div>
 <div class="w wide" id="list">
 <h2>Feeds by Type</h2>
-<p class="sub">Each name links to the provider. Terms are summarized from the provider's own pages on {{UPDATED}}. They change, so read them before you rely on a feed.</p>
-<p class="sub">&quot;Block&quot; marks a feed to consider for blocking after you test it. Under Business use, &quot;Yes&quot; means the license or terms allow it, sometimes with attribution. &quot;Check terms&quot; means I have not confirmed it, so read the terms or ask the provider.</p>
-<p class="sub">Download the list: <a href="feeds.csv" download>CSV</a> or <a href="data.json" download>JSON</a>.</p>
+<div class="two"><div>
+<p class="sub">Each name links to the provider. Terms are summarized from the provider's own pages on {{UPDATED}}. They change, so read them before you rely on a feed. Links are checked weekly, but the data inside each feed is not monitored.</p>
+<p class="sub">&quot;Block&quot; marks a feed to consider for blocking after you test it. It is not a sign that you may use it at work, so check Business use too.</p>
+<p class="sub">Download all {{COUNT}}: <a href="feeds.csv" download>CSV</a> or <a href="data.json" download>JSON</a>.</p>
+</div><div><h3>What the Business Use Labels Mean</h3><dl class="leg">{{LEGEND}}</dl></div></div>
 <div class="jump">{{JUMP}}</div>
 <div class="flt"><label class="s">Search<input class="find" id="q" type="search" placeholder="Try: phishing, no sign-up, STIX"></label><label>Use it to<select id="fu"><option value="">Any use</option>{{USES}}</select></label><label>Business use<select id="fw"><option value="">Any</option>{{WORKS}}</select></label><label>Data type<select id="ft"><option value="">Any</option>{{TYPES}}</select></label><label>Format<select id="fm"><option value="">Any</option>{{FORMATS}}</select></label><label>Sign-up<select id="fs"><option value="">Any</option>{{SIGNS}}</select></label></div>
-<p class="sub" id="cnt" role="status">{{COUNT}} listed</p>
+<p class="sub res"><span id="cnt" role="status">{{COUNT}} listed</span> <button type="button" id="clr" hidden>Clear all filters</button></p>
 <p class="none" id="none" hidden>Nothing matches those filters. Try a broader search or reset a filter.</p>
 {{LIST}}
 </div>
@@ -220,15 +229,20 @@ th:nth-child(1){width:16%}th:nth-child(2){width:27%}th:nth-child(3){width:11%}th
 </ul></div>
 </div></footer>
 <script>
-const $=i=>document.getElementById(i),q=$("q"),fu=$("fu"),fw=$("fw"),ft=$("ft"),fs=$("fs"),fm=$("fm");
+const $=i=>document.getElementById(i),q=$("q"),K=[["fu","use"],["fw","work"],["ft","data"],["fm","format"],["fs","signup"]].map(([i,n])=>[$(i),n]);
+const norm=s=>s.toLowerCase().replace(/\bno[ -]?sign[ -]?ups?\b/g,"nosignup").replace(/\bsign[ -]ups?\b/g,"signup");
 const cell=(r,l)=>r.querySelector('td[data-l="'+l+'"]').textContent.trim().toLowerCase();
-function run(save){const t=q.value.trim().toLowerCase().split(/\s+/),u=fu.value.toLowerCase(),w=fw.value.toLowerCase(),d=ft.value.toLowerCase(),s=fs.value.toLowerCase(),o=fm.value.toLowerCase();let c=0;
-document.querySelectorAll(".rg").forEach(g=>{let v=0;g.querySelectorAll("tbody tr").forEach(r=>{const x=(g.querySelector("h3").textContent+" "+r.textContent).toLowerCase(),m=t.every(k=>x.includes(k))&&(!u||cell(r,"Use it to").split(", ").includes(u))&&(!w||cell(r,"Business use")===w)&&(!d||r.dataset.t.split(", ").includes(d))&&(!s||r.dataset.s===s)&&(!o||r.dataset.f.split(", ").includes(o));r.hidden=!m;if(m)v++});g.hidden=!v;c+=v});
-$("none").hidden=c>0;$("cnt").textContent=c+" listed";
-if(save){const p=new URLSearchParams();if(q.value.trim())p.set("q",q.value.trim());if(fu.value)p.set("use",fu.value);if(fw.value)p.set("work",fw.value);if(ft.value)p.set("data",ft.value);if(fs.value)p.set("signup",fs.value);if(fm.value)p.set("format",fm.value);const z=p.toString();history.replaceState(null,"",location.pathname+(z?"?"+z:"")+location.hash)}}
-const p=new URLSearchParams(location.search);q.value=p.get("q")||"";fu.value=p.get("use")||"";fw.value=p.get("work")||"";ft.value=p.get("data")||"";fs.value=p.get("signup")||"";fm.value=p.get("format")||"";
-[fu,fw,ft,fs,fm].forEach(e=>{if(e.selectedIndex<0)e.value=""});
-[q,fu,fw,ft,fs,fm].forEach(e=>e.addEventListener("input",()=>run(true)));run(false);
+const G=[...document.querySelectorAll(".rg")].map(g=>({g,n:g.querySelector("h3 small"),j:document.querySelector('.jump a[href="#'+g.id+'"]'),r:[...g.querySelectorAll("tbody tr")].map(e=>({e,x:norm(g.querySelector("h3").firstChild.textContent+" "+e.textContent).replace(/nosignup/g,"")+" "+e.dataset.x,v:[cell(e,"Use it to").split(", "),[cell(e,"Business use")],e.dataset.t.split(", "),e.dataset.f.split(", "),[e.dataset.s]]}))}));
+const N=G.reduce((a,o)=>a+o.r.length,0);
+function run(save){const t=norm(q.value.trim()).split(/\s+/),w=K.map(([e])=>e.value.toLowerCase());let c=0;
+G.forEach(o=>{let v=0;o.r.forEach(r=>{const m=t.every(k=>r.x.includes(k))&&w.every((k,i)=>!k||r.v[i].includes(k));r.e.hidden=!m;if(m)v++});o.g.hidden=!v;o.j.hidden=!v;o.n.textContent=v<o.r.length?v+" of "+o.r.length:v;c+=v});
+$("none").hidden=c>0;$("cnt").textContent=c<N?c+" of "+N+" listed":N+" listed";$("clr").hidden=!q.value.trim()&&!w.some(Boolean);
+if(save){const p=new URLSearchParams();if(q.value.trim())p.set("q",q.value.trim());K.forEach(([e,n])=>{if(e.value)p.set(n,e.value)});const z=p.toString();history.replaceState(null,"",location.pathname+(z?"?"+z:"")+location.hash)}}
+const p=new URLSearchParams(location.search);q.value=p.get("q")||"";
+K.forEach(([e,n])=>{e.value=p.get(n)||"";if(e.selectedIndex<0)e.value="";e.addEventListener("input",()=>run(true))});
+q.addEventListener("input",()=>run(true));
+$("clr").addEventListener("click",()=>{q.value="";K.forEach(([e])=>e.value="");run(true);q.focus()});
+run(false);
 </script>
 </body>
 </html>

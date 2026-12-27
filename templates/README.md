@@ -12,7 +12,7 @@ If the list helps you, please star the repo. It helps other defenders find it.
 
 Curated by [Anshu Gupta](https://www.linkedin.com/in/fromanshu/). Also on [anshugupta.com](https://www.anshugupta.com/resources/threat-feeds), [Fixin Security](https://www.fixinsecurity.com/threat-feeds.html) and [Tejas Cyber Network](https://www.tejascybernetwork.com/resource/threat-feeds).
 
-Checked {{UPDATED}}. Terms are summarized from each provider's own pages. They change, so read them before you rely on a feed.
+Checked {{UPDATED}}. Terms are summarized from each provider's own pages. They change, so read them before you rely on a feed. Links are checked weekly, but the data inside each feed is not monitored.
 
 ## Where to Start
 
@@ -20,15 +20,25 @@ Checked {{UPDATED}}. Terms are summarized from each provider's own pages. They c
 
 ## Starter Stacks
 
-Each stack builds on the one before. ET Open includes Spamhaus DROP rules, so if you also block with DROP, turn one of them off.
+{{STACKNOTE}}
 
 {{STACKS}}
 
+## From Match to Decision
+
+| Situation | What to do | What to record |
+|---|---|---|
+{{DECISIONS}}
+
 ## Feeds
 
-"Block" marks a feed to consider for blocking after you test it. Under Business use, "Yes" means the license or terms allow it, sometimes with attribution. "Check terms" means I have not confirmed it, so read the terms or ask the provider.
+"Block" marks a feed to consider for blocking after you test it. It is not a sign that you may use it at work, so check Business use too.
 
-Download the list as [CSV](feeds.csv) or [JSON](data.json), or filter it on the [web page](https://anshug.github.io/awesome-threat-feeds/#list).
+What the Business use labels mean:
+
+{{LEGEND}}
+
+Download the full list as [CSV](feeds.csv) or [JSON](data.json), or filter it on the [web page](https://anshug.github.io/awesome-threat-feeds/#list).
 
 {{LIST}}
 
@@ -50,7 +60,7 @@ Download the list as [CSV](feeds.csv) or [JSON](data.json), or filter it on the 
 
 ## Weekly Link Check
 
-A [GitHub Action](.github/workflows/link-check.yml) checks every link once a week. It opens an issue when a page is gone, or when a listed GitHub repo is archived or has had no changes for 90 days. It does not test the data inside each feed.
+A [GitHub Action](.github/workflows/link-check.yml) checks every link once a week. It opens an issue when a page is gone, or when a listed GitHub repo is archived or has had no changes for 90 days. It does not test the data inside each feed. In the CSV and JSON, "No known issue" means the last review found no sign that a feed had stopped.
 
 ## License
 
